@@ -9,18 +9,18 @@ export default function WelcomeScreen({ onStart }: { onStart: () => void }) {
         </div>
 
         <h1 className="mb-3 text-3xl font-extrabold text-ink-950 sm:text-4xl">
-          יועץ הסולמות הדיגיטלי
+          Ladder Selector Wizard
         </h1>
         <p className="mx-auto mb-8 max-w-md text-[17px] leading-relaxed text-ink-700">
-          נפילות מגובה הן אחת מהסיבות המובילות לתאונות עבודה ובית. בשלוש שאלות קצרות
-          נעזור לך לבחור את הסולם הבטוח והמתאים ביותר לצרכים שלך.
+          Falls from height are one of the leading causes of accidents at work and at home.
+          Answer a few quick questions and we&apos;ll help you choose the safest, best-fit ladder for the job.
         </p>
 
-        <div className="mb-9 grid gap-3 text-right sm:grid-cols-1">
+        <div className="mb-9 grid gap-3 text-left sm:grid-cols-1">
           {[
-            { emoji: '⚡', text: 'התאמת חומר בטוח לסביבת העבודה שלך' },
-            { emoji: '📏', text: 'חישוב גובה העבודה הנכון עבורך' },
-            { emoji: '🛡️', text: 'המלצה מבוססת תקני בטיחות מוכרים' },
+            { emoji: '⚡', text: 'Match a safe material to your worksite conditions' },
+            { emoji: '📐', text: 'Get the right type, height, and duty rating' },
+            { emoji: '🛡️', text: 'Recommendation based on recognized safety standards' },
           ].map((item) => (
             <div
               key={item.text}
@@ -37,9 +37,9 @@ export default function WelcomeScreen({ onStart }: { onStart: () => void }) {
           onClick={onStart}
           className="w-full rounded-2xl bg-brand-500 px-8 py-4 text-lg font-bold text-white shadow-lg shadow-brand-500/30 transition hover:bg-brand-600 active:scale-[0.98] sm:w-auto"
         >
-          בואו נתחיל ←
+          Get Started →
         </button>
-        <p className="mt-4 text-xs text-ink-500">לוקח פחות מדקה</p>
+        <p className="mt-4 text-xs text-ink-500">Takes about two minutes</p>
       </div>
     </div>
   )

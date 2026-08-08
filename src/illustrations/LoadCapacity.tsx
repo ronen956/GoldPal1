@@ -1,6 +1,6 @@
 export default function LoadCapacity() {
   return (
-    <svg viewBox="0 0 420 220" className="w-full h-auto" role="img" aria-label="הסבר על כושר עומס - משקל גוף בתוספת כלים וחומרים">
+    <svg viewBox="0 0 420 220" className="w-full h-auto" role="img" aria-label="Explanation of load capacity - body weight plus tools and materials">
       {/* person on ladder */}
       <g transform="translate(20,20)">
         <line x1="10" y1="150" x2="35" y2="10" stroke="#a8a29e" strokeWidth="5" strokeLinecap="round" />
@@ -18,30 +18,30 @@ export default function LoadCapacity() {
       </g>
 
       {/* equation */}
-      <g fontSize="15" fill="#292524" fontWeight="600">
-        <text x="105" y="70">משקל גוף</text>
-        <text x="168" y="70" fill="#f97316">+</text>
-        <text x="180" y="70">ארגז כלים</text>
-        <text x="240" y="70" fill="#f97316">+</text>
-        <text x="252" y="70">גלון צבע</text>
+      <g fontSize="14" fill="#292524" fontWeight="600">
+        <text x="105" y="70">Body</text>
+        <text x="150" y="70" fill="#f97316">+</text>
+        <text x="162" y="70">Tools</text>
+        <text x="210" y="70" fill="#f97316">+</text>
+        <text x="222" y="70">Materials</text>
       </g>
       <g fontSize="12" fill="#78716c">
-        <text x="112" y="88">? ק"ג</text>
-        <text x="188" y="88">16 ק"ג</text>
-        <text x="256" y="88">27 ק"ג</text>
+        <text x="105" y="88">? kg</text>
+        <text x="162" y="88">~16 kg</text>
+        <text x="222" y="88">~27 kg</text>
       </g>
       <line x1="105" y1="98" x2="330" y2="98" stroke="#e7e5e4" strokeWidth="2" />
-      <text x="105" y="118" fontSize="15" fontWeight="700" fill="#ea580c">= העומס הכולל שהסולם חייב לשאת</text>
+      <text x="105" y="118" fontSize="14" fontWeight="700" fill="#ea580c">= total load the ladder must support</text>
 
       {/* EN131 table */}
       <g transform="translate(105,140)">
         <rect x="0" y="0" width="225" height="66" rx="8" fill="#fff7ed" stroke="#fed7aa" />
-        <text x="112" y="18" textAnchor="middle" fontSize="12" fontWeight="700" fill="#9a3412">תקן EN131</text>
+        <text x="112" y="18" textAnchor="middle" fontSize="12" fontWeight="700" fill="#9a3412">EN131 Standard</text>
         <line x1="0" y1="26" x2="225" y2="26" stroke="#fed7aa" />
-        <text x="10" y="42" fontSize="11" fill="#44403c">מקצועי (Professional)</text>
-        <text x="215" y="42" textAnchor="end" fontSize="11" fill="#44403c" fontWeight="700">עומס אינטנסיבי</text>
-        <text x="10" y="58" fontSize="11" fill="#44403c">ביתי (Non-Professional)</text>
-        <text x="215" y="58" textAnchor="end" fontSize="11" fill="#44403c" fontWeight="700">עומס קל</text>
+        <text x="10" y="42" fontSize="11" fill="#44403c">Professional</text>
+        <text x="215" y="42" textAnchor="end" fontSize="11" fill="#44403c" fontWeight="700">Intensive load</text>
+        <text x="10" y="58" fontSize="11" fill="#44403c">Non-Professional</text>
+        <text x="215" y="58" textAnchor="end" fontSize="11" fill="#44403c" fontWeight="700">Light load</text>
       </g>
     </svg>
   )

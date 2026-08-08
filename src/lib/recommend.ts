@@ -10,79 +10,190 @@ export interface Recommendation {
   standardLabel: string
   standardReason: string
   reasons: string[]
+  accessories: string[]
   warning?: string
 }
 
-export function getRecommendation(answers: Answers): Recommendation | null {
-  const { environment, height, usage } = answers
-  if (!environment || !height || !usage) return null
+function getMaterial(a: Answers) {
+  if (a.electricalWork === 'yes') {
+    return {
+      material: 'Fibreglass',
+      reason:
+        'Fibreglass does not conduct electricity, making it the only safe choice when working near live wiring or power lines.',
+      warning: 'Never use an aluminum ladder near electrical equipment - risk of electrocution.',
+    }
+  }
+  return {
+    material: 'Aluminum',
+    reason:
+      'Aluminum is lightweight and easy to carry, move, and store, and there is no electrical hazard to guard against here.',
+  }
+}
 
-  const reasons: string[] = []
-  let warning: string | undefined
+function getBaseType(a: Answers) {
+  const highish = a.maxHeight === 'high' || a.maxHeight === 'very_high'
 
-  // 1. Material selection
-  let material: string
-  let materialReason: string
-  if (environment === 'electrical') {
-    material = 'פיברגלס (Fibreglass)'
-    materialReason = 'פיברגלס אינו מוליך חשמל, ולכן זהו החומר היחיד הבטוח לעבודה בסמוך לחשמל, חיווט או קווי מתח.'
-    warning = 'לעולם אל תשתמש בסולם אלומיניום בקרבת חשמל - סכנת התחשמלות ממשית!'
-  } else if (environment === 'attic_access') {
-    material = 'עץ או אלומיניום (התקנה קבועה)'
-    materialReason = 'סולם עלייה לעליית גג מותקן בדרך כלל באופן קבוע למבנה, ולכן נבחר לפי התאמה לחלל ולא לפי משקל בלבד.'
-  } else {
-    material = 'אלומיניום'
-    materialReason = 'אלומיניום קל משקל, מה שמקל מאוד על הניוד, ההרמה והאחסון בעבודות שאינן בקרבת חשמל.'
+  if (a.twoClimbers === 'yes') {
+    if (highish || a.surface === 'uneven') {
+      return {
+        type: 'Mobile Scaffold Tower (dual-rated)',
+        reason:
+          'Two people working together at height or on uneven ground need a scaffold tower with a guarded platform rated for multiple users - a standard ladder is not built for that load or footprint.',
+      }
+    }
+    return {
+      type: 'Twin-Sided (Trestle) Stepladder',
+      reason: 'A twin-sided stepladder lets two people work from opposite sides at the same time on flat, stable ground.',
+    }
   }
 
-  // 2. Ladder type selection
-  let ladderType: string
-  let typeReason: string
-  if (environment === 'attic_access') {
-    ladderType = 'סולם עלייה מתקפל לעליית גג'
-    typeReason = 'סולם המותקן קבוע ומתקפל אל תוך תקרת עליית הגג, ומספק גישה נוחה ובטוחה בכל עת.'
-  } else if (environment === 'uneven_stairs') {
-    ladderType = 'סולם שילוב (Combination) או רב-מצבי (Multi-position)'
-    typeReason = 'סולם מסוג זה מאפשר כוונון גובה עצמאי לכל רגל, כך שהוא נשאר יציב גם על גרם מדרגות או משטח לא ישר.'
-  } else if (environment === 'heights_roof' || height === 'high') {
-    ladderType = 'סולם הארכה (Extension) או טלסקופי'
-    typeReason = 'עבור גובה רב או הגעה לגג, סולם הארכה מספק את טווח הגובה הדרוש תוך שמירה על יציבות ותמיכה בקיר.'
-  } else if (environment === 'light_home' || height === 'low') {
-    ladderType = 'שרפרף שלבים (Step Stool) קומפקטי'
-    typeReason = 'למשימות ביתיות קלות בגובה נמוך, שרפרף קומפקטי קל לאחסון ומספק בדיוק את הגובה הנדרש - בלי סיכון מיותר.'
-  } else {
-    ladderType = 'סולם מדרגות ביתי (Step Ladder)'
-    typeReason = 'סולם מדרגות סטנדרטי מתאים לגובה עבודה בינוני ולשימוש כללי בבית או בעבודה קלה.'
+  if (a.moveWithoutDescending === 'yes') {
+    if (highish) {
+      return {
+        type: 'Mobile Scaffold Tower with locking castors',
+        reason:
+          'A wheeled scaffold tower lets you reposition at height without climbing down each time, while locking castors keep it stable while in use.',
+      }
+    }
+    return {
+      type: 'Rolling Platform Ladder with locking castors',
+      reason:
+        'A platform ladder on locking castors can be rolled to a new spot without climbing down, then locked securely in place before use.',
+    }
   }
 
-  // 3. Safety / duty rating
-  let standard: string
-  let standardLabel: string
-  let standardReason: string
-  if (usage === 'commercial') {
-    standard = 'EN131 Professional'
-    standardLabel = 'Type 1 / 1A / 1AA'
-    standardReason = 'שימוש מסחרי או מקצועי דורש דירוג עומס גבוה שנבדק לעבודה אינטנסיבית וממושכת, כולל נשיאת כלים וציוד כבד.'
-  } else {
-    standard = 'EN131 Non-Professional'
-    standardLabel = 'Type 3'
-    standardReason = 'לשימוש ביתי קל, דירוג זה מספק את רמת הבטיחות הנדרשת מבלי לשלם על עמידות מקצועית שאינה נחוצה.'
+  if (a.preferPodium === 'yes') {
+    if (highish) {
+      return {
+        type: 'Mobile Scaffold Tower',
+        reason:
+          'A working podium typically will not reach the height you need, so a scaffold tower is the safer way to get a guarded platform up there.',
+      }
+    }
+    return {
+      type: 'Podium Ladder / Mobile Work Platform',
+      reason:
+        'A podium ladder gives you a guard-railed platform to stand on, which is far more comfortable and stable than standing on rungs for extended tasks.',
+    }
   }
 
-  reasons.push(materialReason, typeReason, standardReason)
+  if (a.surface === 'uneven') {
+    return {
+      type: 'Combination / Multi-Position Ladder',
+      reason:
+        'Independently adjustable legs let this ladder sit level on stairs or uneven ground instead of rocking on the shortest leg.',
+    }
+  }
 
-  const title = `${ladderType} מ${material}`
+  switch (a.maxHeight) {
+    case 'low':
+      return {
+        type: 'Step Stool',
+        reason: 'A compact step stool is all you need for light tasks at low height, and it is easy to store.',
+      }
+    case 'medium':
+      return {
+        type: 'Step Ladder',
+        reason: 'A standard step ladder comfortably covers this height range for general-purpose work.',
+      }
+    case 'high':
+      return {
+        type: 'Extension Ladder',
+        reason: 'An extension ladder gives you the reach for this height while resting against a wall or structure for stability.',
+      }
+    case 'very_high':
+    default:
+      return {
+        type: 'Telescopic / Multi-Section Extension Ladder',
+        reason:
+          'A telescopic or multi-section extension ladder reaches this height while still collapsing down for transport and storage.',
+      }
+  }
+}
+
+const DUTY_TIERS = [
+  { standard: 'EN131 Non-Professional', label: 'ANSI Type III (~100 kg / 220 lb)' },
+  { standard: 'EN131 Professional', label: 'ANSI Type II (~115 kg / 250 lb)' },
+  { standard: 'EN131 Professional Heavy Duty', label: 'ANSI Type IA (~136 kg / 300 lb)' },
+] as const
+
+function getDutyRating(a: Answers) {
+  let tier = a.maxWeight === 'heavy' ? 2 : a.maxWeight === 'standard' ? 1 : 0
+
+  if (a.usageType === 'industrial') tier = Math.max(tier, 2)
+  else if (a.usageType === 'professional') tier = Math.max(tier, 1)
+
+  if (a.twoClimbers === 'yes') tier = Math.max(tier, 2)
+
+  const chosen = DUTY_TIERS[tier]
+
+  const reasonParts: string[] = []
+  reasonParts.push(`Your estimated load and ${a.usageType} usage call for this duty class`)
+  if (a.twoClimbers === 'yes') {
+    reasonParts.push('raised to account for two simultaneous climbers')
+  }
 
   return {
-    title,
-    ladderType,
-    material,
-    materialReason,
-    typeReason,
-    standard,
-    standardLabel,
-    standardReason,
-    reasons,
-    warning,
+    standard: chosen.standard,
+    label: chosen.label,
+    reason: reasonParts.join(', ') + '.',
+  }
+}
+
+function getAccessories(a: Answers): string[] {
+  const notes: string[] = []
+  if (a.toolHangers === 'yes') {
+    notes.push('Look for a model with a built-in tool tray or attachable hangers so your hands stay free while climbing.')
+  }
+  if (a.portability === 'vehicle') {
+    notes.push('Consider a model designed for vehicle mounting - lightweight and compatible with a roof rack.')
+  }
+  if (a.portability === 'frequent') {
+    notes.push('Prioritize a lightweight, foldable model that is quick to carry and reposition throughout the day.')
+  }
+  if (a.portability === 'rare') {
+    notes.push('Since it will rarely be moved, you can prioritize stability and duty rating over weight.')
+  }
+  if (a.moveWithoutDescending === 'yes') {
+    notes.push('Make sure the model has lockable wheels or castors so it stays put once repositioned.')
+  }
+  if (a.twoClimbers === 'yes') {
+    notes.push('Confirm the manufacturer explicitly rates the model for two simultaneous users - never assume a standard ladder can safely support two people.')
+  }
+  return notes
+}
+
+export function getRecommendation(answers: Answers): Recommendation | null {
+  const required: (keyof Answers)[] = [
+    'usageType',
+    'maxHeight',
+    'surface',
+    'electricalWork',
+    'portability',
+    'maxWeight',
+    'twoClimbers',
+    'moveWithoutDescending',
+    'preferPodium',
+    'toolHangers',
+  ]
+  if (required.some((key) => answers[key] === undefined)) return null
+
+  const material = getMaterial(answers)
+  const base = getBaseType(answers)
+  const duty = getDutyRating(answers)
+  const accessories = getAccessories(answers)
+
+  return {
+    title: `${base.type} - ${material.material}`,
+    ladderType: base.type,
+    material: material.material,
+    materialReason: material.reason,
+    typeReason: base.reason,
+    standard: duty.standard,
+    standardLabel: duty.label,
+    standardReason: duty.reason,
+    reasons: [material.reason, base.reason, duty.reason],
+    accessories,
+    warning: material.warning,
   }
 }

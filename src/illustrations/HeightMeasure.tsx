@@ -1,6 +1,6 @@
 export default function HeightMeasure() {
   return (
-    <svg viewBox="0 0 420 240" className="w-full h-auto" role="img" aria-label="הסבר חישוב גובה עבודה בטוח בסולם">
+    <svg viewBox="0 0 420 240" className="w-full h-auto" role="img" aria-label="Explanation of how to calculate a safe ladder working height">
       {/* Step ladder */}
       <g transform="translate(30,20)">
         <line x1="10" y1="190" x2="55" y2="10" stroke="#78716c" strokeWidth="5" strokeLinecap="round" />
@@ -13,7 +13,7 @@ export default function HeightMeasure() {
 
         {/* danger zone shading top 3 rungs */}
         <rect x="30" y="20" width="55" height="80" fill="#fee2e2" opacity="0.5" />
-        <text x="55" y="14" textAnchor="middle" fontSize="11" fill="#dc2626" fontWeight="700">אסור לעמוד כאן</text>
+        <text x="55" y="14" textAnchor="middle" fontSize="10" fill="#dc2626" fontWeight="700">Do not stand here</text>
 
         {/* person standing on safe rung */}
         <circle cx="53" cy="90" r="8" fill="#44403c" />
@@ -21,8 +21,8 @@ export default function HeightMeasure() {
         <line x1="53" y1="102" x2="38" y2="118" stroke="#44403c" strokeWidth="4" strokeLinecap="round" />
         <line x1="53" y1="102" x2="68" y2="112" stroke="#44403c" strokeWidth="4" strokeLinecap="round" />
 
-        <text x="55" y="215" textAnchor="middle" fontSize="13" fill="#44403c" fontWeight="600">סולם מדרגות</text>
-        <text x="55" y="230" textAnchor="middle" fontSize="11" fill="#78716c">3 השלבים העליונים אסורים</text>
+        <text x="55" y="215" textAnchor="middle" fontSize="13" fill="#44403c" fontWeight="600">Step Ladder</text>
+        <text x="55" y="230" textAnchor="middle" fontSize="10" fill="#78716c">Top 3 rungs are off-limits</text>
       </g>
 
       {/* measuring tape */}
@@ -33,7 +33,7 @@ export default function HeightMeasure() {
         {[10, 40, 70, 100, 130, 160].map((y) => (
           <line key={y} x1="6" y1={y} x2="14" y2={y} stroke="#f97316" strokeWidth="2" />
         ))}
-        <text x="10" y="200" textAnchor="middle" fontSize="11" fill="#78716c">1.75 מ׳ (גובה אדם)</text>
+        <text x="10" y="200" textAnchor="middle" fontSize="10" fill="#78716c">1.75 m (avg. height)</text>
       </g>
 
       {/* Extension ladder */}
@@ -48,15 +48,15 @@ export default function HeightMeasure() {
           return <line key={y} x1={x1} y1={y} x2={x2} y2={y} stroke={danger ? '#ef4444' : '#a8a29e'} strokeWidth={danger ? 5 : 4} />
         })}
         <rect x="30" y="10" width="40" height="55" fill="#fee2e2" opacity="0.5" />
-        <text x="50" y="7" textAnchor="middle" fontSize="10" fill="#dc2626" fontWeight="700">4 השלבים העליונים אסורים</text>
+        <text x="50" y="7" textAnchor="middle" fontSize="9" fill="#dc2626" fontWeight="700">Top 4 rungs off-limits</text>
 
         <circle cx="48" cy="80" r="8" fill="#44403c" />
         <line x1="48" y1="88" x2="48" y2="112" stroke="#44403c" strokeWidth="4" strokeLinecap="round" />
         <line x1="48" y1="92" x2="34" y2="108" stroke="#44403c" strokeWidth="4" strokeLinecap="round" />
         <line x1="48" y1="92" x2="62" y2="100" stroke="#44403c" strokeWidth="4" strokeLinecap="round" />
 
-        <text x="50" y="215" textAnchor="middle" fontSize="13" fill="#44403c" fontWeight="600">סולם הארכה</text>
-        <text x="50" y="230" textAnchor="middle" fontSize="11" fill="#78716c">4 השלבים העליונים אסורים</text>
+        <text x="50" y="215" textAnchor="middle" fontSize="13" fill="#44403c" fontWeight="600">Extension Ladder</text>
+        <text x="50" y="230" textAnchor="middle" fontSize="10" fill="#78716c">Top 4 rungs are off-limits</text>
       </g>
     </svg>
   )

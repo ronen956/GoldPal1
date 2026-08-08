@@ -1,6 +1,6 @@
 export default function ElectricalSafety() {
   return (
-    <svg viewBox="0 0 420 220" className="w-full h-auto" role="img" aria-label="השוואה בין סולם אלומיניום מסוכן ליד חשמל לעומת סולם פיברגלס בטוח">
+    <svg viewBox="0 0 420 220" className="w-full h-auto" role="img" aria-label="Comparison of a dangerous aluminum ladder near power lines versus a safe fibreglass ladder">
       {/* Power line - left scene */}
       <g>
         <line x1="10" y1="30" x2="150" y2="30" stroke="#78716c" strokeWidth="2" />
@@ -27,7 +27,7 @@ export default function ElectricalSafety() {
         <line x1="121" y1="51" x2="139" y2="69" stroke="#ef4444" strokeWidth="3.5" strokeLinecap="round" />
         <line x1="139" y1="51" x2="121" y2="69" stroke="#ef4444" strokeWidth="3.5" strokeLinecap="round" />
 
-        <text x="75" y="205" textAnchor="middle" fontSize="13" fill="#44403c" fontWeight="600">אלומיניום מוליך חשמל</text>
+        <text x="75" y="205" textAnchor="middle" fontSize="13" fill="#44403c" fontWeight="600">Aluminum conducts electricity</text>
       </g>
 
       {/* divider */}
@@ -56,7 +56,7 @@ export default function ElectricalSafety() {
         <circle cx="130" cy="60" r="16" fill="#dcfce7" stroke="#22c55e" strokeWidth="3" />
         <path d="M122 60 l6 6 12 -13" fill="none" stroke="#16a34a" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
 
-        <text x="75" y="205" textAnchor="middle" fontSize="13" fill="#44403c" fontWeight="600">פיברגלס אינו מוליך חשמל</text>
+        <text x="75" y="205" textAnchor="middle" fontSize="12" fill="#44403c" fontWeight="600">Fibreglass does not conduct</text>
       </g>
     </svg>
   )

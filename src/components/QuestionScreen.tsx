@@ -37,7 +37,7 @@ export default function QuestionScreen<T extends string>({
           <button
             type="button"
             onClick={() => setInfoOpen(true)}
-            aria-label="עזרה והמחשה"
+            aria-label="Help and illustration"
             className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-brand-200 bg-brand-50 text-brand-600 transition hover:bg-brand-100"
           >
             <span className="text-lg font-bold">?</span>
@@ -52,7 +52,7 @@ export default function QuestionScreen<T extends string>({
                 key={option.id}
                 type="button"
                 onClick={() => onAnswer(option.id)}
-                className={`flex items-center gap-4 rounded-2xl border-2 px-5 py-4 text-right shadow-sm transition active:scale-[0.99] ${
+                className={`flex items-center gap-4 rounded-2xl border-2 px-5 py-4 text-left shadow-sm transition active:scale-[0.99] ${
                   selected
                     ? 'border-brand-500 bg-brand-50 ring-2 ring-brand-200'
                     : 'border-ink-200 bg-white hover:border-brand-300 hover:bg-brand-50/40'
@@ -87,7 +87,7 @@ export default function QuestionScreen<T extends string>({
             onClick={onBack}
             className="mt-6 self-start text-sm font-medium text-ink-500 transition hover:text-ink-900"
           >
-            → חזרה
+            ← Back
           </button>
         )}
       </div>

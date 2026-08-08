@@ -32,11 +32,11 @@ export default function InfoModal({ open, onClose, text, illustration }: InfoMod
         aria-modal="true"
       >
         <div className="mb-4 flex items-start justify-between gap-4">
-          <h3 className="text-lg font-bold text-ink-900">💡 למה זה חשוב?</h3>
+          <h3 className="text-lg font-bold text-ink-900">💡 Why does this matter?</h3>
           <button
             type="button"
             onClick={onClose}
-            aria-label="סגור"
+            aria-label="Close"
             className="rounded-full p-1.5 text-ink-500 transition hover:bg-ink-100 hover:text-ink-900"
           >
             <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2">
